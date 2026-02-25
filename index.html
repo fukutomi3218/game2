@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>七並べ ─ 2人対戦</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ========== タイトル画面 ========== -->
+    <div class="screen" id="screenTitle">
+        <div class="title-box">
+            <h1>🃏 七並べ</h1>
+            <p class="subtitle">2人対戦カードゲーム</p>
+            <div class="rule-box">
+                <h2>ルール</h2>
+                <ul>
+                    <li>各スートの <strong>7</strong> が最初から場に並びます。</li>
+                    <li>自分の番に、場の端（6 or 8）に繋がるカードを1枚出します。</li>
+                    <li>出せないときは <strong>パス</strong>（各3回まで）。</li>
+                    <li>パスが残っていない状態でパスすると、手札1枚を <strong>没収（場に戻す）</strong>。</li>
+                    <li>先に手札をなくした方の勝ち！</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" id="btnStartGame">ゲームスタート</button>
+        </div>
+    </div>
+
+    <!-- ========== ゲーム画面 ========== -->
+    <div class="screen hidden" id="screenGame">
+
+        <!-- ヘッダー：プレイヤー情報 -->
+        <header class="game-header">
+            <div class="player-info" id="p1Info">
+                <div class="player-name">プレイヤー 1</div>
+                <div class="player-stats">
+                    <span class="stat">手札: <strong id="p1Count">24</strong>枚</span>
+                    <span class="stat pass-stat">パス残: <strong id="p1Pass">3</strong>回</span>
+                </div>
+            </div>
+
+            <div class="turn-banner" id="turnBanner">プレイヤー1のターン</div>
+
+            <div class="player-info" id="p2Info">
+                <div class="player-name">プレイヤー 2</div>
+                <div class="player-stats">
+                    <span class="stat">手札: <strong id="p2Count">24</strong>枚</span>
+                    <span class="stat pass-stat">パス残: <strong id="p2Pass">3</strong>回</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 場札エリア -->
+        <section class="field-area">
+            <h2 class="field-title">場 札</h2>
+            <div class="field-grid" id="fieldGrid">
+                <!-- スクリプトで生成 -->
+            </div>
+        </section>
+
+        <!-- コントロール -->
+        <div class="controls">
+            <button class="btn btn-pass" id="btnPass">パスする</button>
+            <div class="msg" id="gameMsg">カードを選んで出してください</div>
+        </div>
+
+        <!-- 手札エリア -->
+        <section class="hand-area">
+            <h2 class="hand-title" id="handTitle">プレイヤー1 の手札</h2>
+            <div class="hand" id="handArea">
+                <!-- スクリプトで生成 -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ========== 結果画面 ========== -->
+    <div class="screen hidden" id="screenResult">
+        <div class="result-box">
+            <div class="result-icon">🏆</div>
+            <h1 class="result-title" id="resultTitle">プレイヤー1 の勝利！</h1>
+            <p class="result-sub">おめでとうございます！</p>
+            <button class="btn btn-primary" id="btnReplay">もう一度遊ぶ</button>
+        </div>
+    </div>
+
+    <!-- カード交代アニメーション用オーバーレイ -->
+    <div class="turn-overlay hidden" id="turnOverlay">
+        <div class="turn-overlay-inner">
+            <div class="turn-overlay-icon">🔄</div>
+            <div class="turn-overlay-text" id="turnOverlayText">プレイヤー2 のターンです</div>
+            <div class="turn-overlay-sub">画面をタップして続ける</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
